@@ -1,5 +1,7 @@
 using Gamestore.Api.Dtos;
 
+const string  GetGameEndpointName ="GetGame";
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
@@ -18,7 +20,58 @@ List<GameDTo> games = [
 // GET /games
 app.MapGet("/games", () => games);
 
+// const string  GetGameEndpointName ="GetGame";
+
 //Get  /Games/1
-app.MapGet("/games/{id}",(int id) => games.Find(game => game.Id == id));
+app.MapGet("/games/{id}",(int id) => games.Find(game => game.Id == id))
+.WithName(GetGameEndpointName);
+
+
+
+//POST  /Games
+ app.MapPost("/games",(CreateGameDto newGame) =>
+ {
+    GameDTo game= new(
+        games.Count+1 ,
+        newGame.Name,
+        newGame.Genre,
+        newGame.Price,
+        newGame.ReleaseDate
+    );
+
+    games.Add(game);
+
+    return Results.CreatedAtRoute(GetGameEndpointName,new {id=game.Id}, game);
+     
+ });
+
+ //Updated gmaES
+app.MapPut("/games/update/{id}", (int id, UpdateGameDto updatedGame) =>
+{
+    var index = games.FindIndex(game => game.Id == id);
+
+    if (index == -1)
+        return Results.NotFound();
+
+    games[index] = new GameDTo(
+        id,
+        updatedGame.Name,
+        updatedGame.Genre,
+        updatedGame.Price,
+        updatedGame.ReleaseDate
+    );
+
+    return Results.NoContent();
+});
+
+//delete games
+app.MapDelete("/games/delete/{id}",(int id) =>
+{
+    var index=games.FindIndex(games => games.Id == id);
+    if (index ==-1)
+    return Results.NotFound();
+    games.RemoveAt(index);
+    return Results.NoContent();
+});
 
 app.Run();

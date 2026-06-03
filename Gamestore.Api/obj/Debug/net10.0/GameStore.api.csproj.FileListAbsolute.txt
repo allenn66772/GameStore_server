@@ -26,3 +26,4 @@ C:\Users\Asus\Desktop\c# project\GameStore.api\obj\Debug\net10.0\refint\GameStor
 C:\Users\Asus\Desktop\c# project\GameStore.api\obj\Debug\net10.0\GameStore.api.pdb
 C:\Users\Asus\Desktop\c# project\GameStore.api\obj\Debug\net10.0\GameStore.api.genruntimeconfig.cache
 C:\Users\Asus\Desktop\c# project\GameStore.api\obj\Debug\net10.0\ref\GameStore.api.dll
+C:\Users\Asus\Desktop\c# project\Gamestore.Api\obj\Debug\net10.0\Gamestore.Api.sourcelink.json
